@@ -1,0 +1,68 @@
+{
+  "from": "4.2",
+  "to": "4.3",
+  "php": {
+    "required": "8.1",
+    "removed_functions": [
+      "utf8_encode",
+      "utf8_decode",
+      "strftime",
+      "gmstrftime",
+      "mktime"
+    ],
+    "notes": "PHP 8.1 から readonly プロパティ、Fibers、交差型が使用可能になりました。"
+  },
+  "symfony": {
+    "from": "5.4",
+    "to": "6.4",
+    "notes": "Symfony 6.x では string 型の引数に null を渡せなくなりました。型宣言に注意してください。"
+  },
+  "removed_classes": [
+    "Eccube\\Common\\EccubeConfig",
+    "Eccube\\EventListener\\SecurityListener"
+  ],
+  "removed_methods": [
+    {
+      "class": "Eccube\\Entity\\Order",
+      "method": "getShipping",
+      "note": "getShippings() を使用してください。"
+    },
+    {
+      "class": "Eccube\\Repository\\AbstractRepository",
+      "method": "findOrCreate",
+      "note": "削除されました。独自実装に置き換えてください。"
+    }
+  ],
+  "renamed_services": [
+    {
+      "from": "eccube.repository.order",
+      "to": "Eccube\\Repository\\OrderRepository",
+      "note": "サービスIDがFQCNに変更されました。"
+    }
+  ],
+  "changed_templates": [
+    "Shopping/index.twig",
+    "Shopping/confirm.twig",
+    "Shopping/complete.twig",
+    "Mypage/index.twig",
+    "Mypage/history.twig",
+    "Product/list.twig",
+    "Product/detail.twig",
+    "Block/cart.twig",
+    "Block/search_product.twig"
+  ],
+  "changed_events": [
+    {
+      "name": "eccube.event.front.shopping.index.initialize",
+      "note": "イベント名が変更されました。EccubeEvents 定数を参照してください。"
+    }
+  ],
+  "doctrine": {
+    "dbal_version": "3.x",
+    "notes": "DBAL 3.x では fetchAll() が fetchAllAssociative() に変更されました。また Connection::executeQuery() の戻り値が Result に変わりました。"
+  },
+  "migration_notes": [
+    "bin/console doctrine:migrations:migrate を実行してスキーマを更新してください。",
+    "app/proxy/entity/ を削除して bin/console eccube:generate:proxies で再生成してください。"
+  ]
+}

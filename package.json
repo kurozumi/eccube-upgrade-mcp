@@ -1,0 +1,19 @@
+{
+  "name": "eccube-upgrade-mcp",
+  "version": "1.0.0",
+  "description": "EC-CUBE メジャーバージョンアップを補助する MCP サーバー",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node build/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
